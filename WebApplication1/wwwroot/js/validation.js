@@ -1,4 +1,66 @@
-﻿function validateForm(event) {
+﻿
+window.onload = pageInitialize;
+
+function pageInitialize() {
+    mobilePrefInitialize();
+    dayInitialize();
+    monthInitialize();
+    yearInitialize();
+}
+
+function mobilePrefInitialize() {
+    var prefs = ["050", "051", "052", "053", "054", "055", "056", "057", "058"];
+    var mobilePref = document.getElementById("pref");
+
+    for (var i = 0; i < prefs.length; i++) {
+        var option = document.createElement("option");
+        option.value = prefs[i];
+        option.text = prefs[i];
+        mobilePref.appendChild(option);
+    }
+    mobilePref.selectedIndex = 2; // Set default selection to "052"
+}
+
+function dayInitialize() {
+    var daySelect = document.getElementById("day");
+    for (var i = 1; i <= 31; i++) {
+        var option = document.createElement("option");
+        option.value = i;
+        option.text = i;
+        daySelect.appendChild(option);
+    }
+    daySelect.selectedIndex = 11; // Set default selection to "12"
+}
+function monthInitialize() {
+    var monthSelect = document.getElementById("month");
+    for (var i = 1; i <= 12; i++) {
+        var option = document.createElement("option");
+        option.value = i;
+        option.text = i;
+        monthSelect.appendChild(option);
+    }
+    monthSelect.selectedIndex = 0; // Set default selection to "1"
+}
+function yearInitialize() {
+    var bYear = document.getElementById("year");
+    const currentYear = new Date().getFullYear();
+
+    if (!bYear) {
+        return;
+    }
+
+    const minYear = currentYear - 122;
+
+    for (var i = currentYear; i >= minYear; i--) {
+        var option = document.createElement("option");
+        option.value = i;
+        option.text = i;
+        bYear.appendChild(option);
+    }
+    bYear.selectedIndex = currentYear - 2006; // Set default selection to "2006"
+}
+
+function validateForm(event) {
     if (event) {
         event.preventDefault();
     }
@@ -41,24 +103,30 @@ function resetValidationState() {
     });
 }
 
-function requiredFieldOK(fieldId, fieldName) {
-    var field = document.getElementById(fieldId);
-    var errorId = fieldId + "_error";
+function showError(controlName, errorMessage) {
+    var control = document.getElementById(controlName);
+    var errorId = controlName + "_error";
 
-    if (fieldId === "firstName") {
+    if (controlName === "firstName") {
         errorId = "fName_error";
-    } else if (fieldId === "lastName") {
+    } else if (controlName === "lastName") {
         errorId = "lName_error";
     }
 
-    var error = document.getElementById(errorId);
+    var errorControl = document.getElementById(errorId);
+
+    if (control) {
+        control.style.borderColor = "Red";
+    }
+    if (errorControl) {
+        errorControl.innerHTML = errorMessage;
+    }
+}
+
+function requiredFieldOK(fieldId, fieldName) {
+    var field = document.getElementById(fieldId);
     if (!field || field.value.trim().length === 0) {
-        if (error) {
-            error.innerHTML = fieldName + " is required.";
-        }
-        if (field) {
-            field.style.borderColor = "red";
-        }
+        showError(fieldId, fieldName + " is required.");
         return false;
     }
     return true;
