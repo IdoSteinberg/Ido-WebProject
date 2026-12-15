@@ -76,8 +76,9 @@ function validateForm(event) {
     var phoneOK = validatePhone();
     var addressOK = validateAddress();
     var ageOK = ValidateAge();
+    var bdOK = validateBirthDate();
 
-    var result = idOK && passwordOK && confirmPasswordOK && fNameOk && lNameOK && emailOKResult && phoneOK && addressOK && ageOK;
+    var result = idOK && passwordOK && confirmPasswordOK && fNameOk && lNameOK && emailOKResult && phoneOK && addressOK && ageOK && bdOK;
     if (!result) {
         return false;
     }
@@ -252,4 +253,35 @@ function ValidateAge() {
     }
     return true;
 }
+function validateBirthDate() {
 
+    var bDate_day = document.getElementById("day");
+    var bDate_month = document.getElementById("month");
+    var bDate_year = document.getElementById("year");
+
+    initializeElement("day");
+    switch (bDate_month.value) {
+        case '4':
+        case '6':
+        case '9':
+        case '11':
+            if (parseInt(bDate_day.value) == 31) {
+                updateControl("bDay", "*בחודש זה יש 30 ימים");
+                return false;
+            }
+            break;
+
+        case '2': //שנה מעוברת msg = "בחודש זה יש 29 ימים";
+            if (isLeapYear(parseInt(bDate_year.value))) {
+                if (parseInt(bDate_day.value) > 29) {
+                    updateControl("bDay", "*בחודש זה יש 29 ימים");
+                    return false;
+                }
+            } else if (parseInt(bDate_day.value) > 28) {
+                updateControl("bDay", "*בחודש זה יש 28 ימים");
+                return false;
+            }
+            break;
+    }
+    return true;
+}
