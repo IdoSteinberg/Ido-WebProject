@@ -23,7 +23,21 @@ function mobilePrefInitialize() {
 
 function dayInitialize() {
     var daySelect = document.getElementById("day");
-    for (var i = 1; i <= 31; i++) {
+    var monthSelect = document.getElementById("month");
+    var yearSelect = document.getElementById("year");
+    var month = parseInt(monthSelect.value);
+    var year = parseInt(yearSelect.value);
+    var daysInMonth = 31;
+
+    if (month === 2) {
+        daysInMonth = isLeapYear(year) ? 29 : 28;
+    } else if (month === 4 || month === 6 || month === 9 || month === 11) {
+        daysInMonth = 30;
+    }
+
+    daySelect.innerHTML = "";
+
+    for (var i = 1; i <= daysInMonth; i++) {
         var option = document.createElement("option");
         option.value = i;
         option.text = i;
@@ -69,7 +83,6 @@ function validateForm(event) {
 
     resetValidationState();
 
-    var idOK = validateID();
     var passwordOK = validatePassword();
     var confirmPasswordOK = validateConfirmPassword();
     var fNameOk = validateFirstName();
@@ -79,7 +92,7 @@ function validateForm(event) {
     var addressOK = validateAddress();
     var bdOK = validateBirthDate();
 
-    var result = idOK && passwordOK && confirmPasswordOK && fNameOk && lNameOK && emailOKResult && phoneOK && addressOK && bdOK;
+    var result = passwordOK && confirmPasswordOK && fNameOk && lNameOK && emailOKResult && phoneOK && addressOK && bdOK;
     if (!result) {
         return false;
     }
@@ -97,7 +110,7 @@ function resetValidationState() {
         field.style.borderColor = "";
     });
 
-    ["id_error", "pass_error", "confirmPass_error", "fName_error", "lName_error", "email_error", "uMobile_error", "address_error", "age_error"].forEach(function (errorId) {
+    ["pass_error", "confirmPass_error", "fName_error", "lName_error", "email_error", "uMobile_error", "address_error", "age_error"].forEach(function (errorId) {
         var error = document.getElementById(errorId);
         if (error) {
             error.innerText = "";
@@ -113,6 +126,10 @@ function showError(controlName, errorMessage) {
         errorId = "fName_error";
     } else if (controlName === "lastName") {
         errorId = "lName_error";
+    } else if (controlName === "uPass") {
+        errorId = "pass_error";
+    } else if (controlName === "uEmail") {
+        errorId = "email_error";
     }
 
     var errorControl = document.getElementById(errorId);
@@ -149,10 +166,6 @@ function validateConfirmPassword() {
     }
 
     return true;
-}
-
-function validateID() {
-    return requiredFieldOK("id", "ID");
 }
 
 function validatePassword() {
@@ -254,6 +267,11 @@ function ValidateAge() {
     }
     return true;
 }
+
+function isLeapYear(year) {
+    return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+}
+ 
 function validateBirthDate() {
 
     var bDate_day = document.getElementById("day");
