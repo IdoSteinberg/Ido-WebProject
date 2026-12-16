@@ -73,7 +73,7 @@ function yearInitialize() {
         option.text = i;
         bYear.appendChild(option);
     }
-    bYear.selectedIndex = currentYear - 2006; // Set default selection to "2006"
+    bYear.value = "2006"; // Set default selection to "2006"
 }
 
 function validateForm(event) {
@@ -165,6 +165,8 @@ function validateConfirmPassword() {
         return false;
     }
 
+    document.getElementById("confirmPass_error").innerHTML = "";
+    confirmPassword.style.borderColor = "";
     return true;
 }
 
@@ -182,6 +184,8 @@ function validatePassword() {
         return false;
     }
 
+    document.getElementById("pass_error").innerHTML = "";
+    password.style.borderColor = "";
     return true;
 }
 
@@ -207,6 +211,8 @@ function validateName(fieldId, fieldName) {
         return false;
     }
 
+    document.getElementById(fieldId === "firstName" ? "fName_error" : "lName_error").innerHTML = "";
+    field.style.borderColor = "";
     return true;
 }
 
@@ -224,6 +230,8 @@ function validateEmail() {
         return false;
     }
 
+    document.getElementById("email_error").innerHTML = "";
+    email.style.borderColor = "";
     return true;
 }
 
@@ -242,11 +250,21 @@ function validatePhone() {
         return false;
     }
 
+    document.getElementById("uMobile_error").innerHTML = "";
+    phone.style.borderColor = "";
     return true;
 }
 
 function validateAddress() {
-    return requiredFieldOK("address", "Address");
+    var address = document.getElementById("address");
+    var result = requiredFieldOK("address", "Address");
+
+    if (result) {
+        document.getElementById("address_error").innerHTML = "";
+        address.style.borderColor = "";
+    }
+
+    return result;
 }
 
 function ValidateAge() {
