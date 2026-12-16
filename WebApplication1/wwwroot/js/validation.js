@@ -3,9 +3,9 @@ window.onload = pageInitialize;
 
 function pageInitialize() {
     mobilePrefInitialize();
-    dayInitialize();
-    monthInitialize();
     yearInitialize();
+    monthInitialize();
+    dayInitialize();
 }
 
 function mobilePrefInitialize() {
@@ -44,14 +44,16 @@ function monthInitialize() {
 function yearInitialize() {
     var bYear = document.getElementById("year");
     const currentYear = new Date().getFullYear();
+    const minAge = 15;
 
     if (!bYear) {
         return;
     }
 
     const minYear = currentYear - 122;
+    const maxYear = currentYear - minAge;
 
-    for (var i = currentYear; i >= minYear; i--) {
+    for (var i = maxYear; i >= minYear; i--) {
         var option = document.createElement("option");
         option.value = i;
         option.text = i;
@@ -75,10 +77,9 @@ function validateForm(event) {
     var emailOKResult = validateEmail();
     var phoneOK = validatePhone();
     var addressOK = validateAddress();
-    var ageOK = ValidateAge();
     var bdOK = validateBirthDate();
 
-    var result = idOK && passwordOK && confirmPasswordOK && fNameOk && lNameOK && emailOKResult && phoneOK && addressOK && ageOK && bdOK;
+    var result = idOK && passwordOK && confirmPasswordOK && fNameOk && lNameOK && emailOKResult && phoneOK && addressOK && bdOK;
     if (!result) {
         return false;
     }
@@ -259,7 +260,6 @@ function validateBirthDate() {
     var bDate_month = document.getElementById("month");
     var bDate_year = document.getElementById("year");
 
-    initializeElement("day");
     switch (bDate_month.value) {
         case '4':
         case '6':

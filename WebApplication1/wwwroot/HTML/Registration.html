@@ -85,18 +85,10 @@
                             <td><div id="address_error" style="color:red; font-size:14px;"></div></td>
                         </tr>
                         <tr>
-                            <td style="font-weight:bold;">גיל:</td>
-                            <td>
-                                <input type="number" id="client_age" name="age" min="0" style="width:95%; padding:8px;" />
-                                <span id="age_error" style="color:red;"></span>
-                            </td>
-                            <td><div id="age_error" style="color:red; font-size:14px;"></div></td>
-                        </tr>
-                        <tr>
                             <td style="font-weight:bold;">תאריך לידה:</td>
                             <td>
-                                <select name="birth_year" id="year" style="padding:7px;"></select>
-                                <select name="birth_month" id="month" style="padding:7px;"></select>
+                                <select name="birth_year" id="year" style="padding:7px;" onchange="dayInitialize()"></select>
+                                <select name="birth_month" id="month" style="padding:7px;" onchange="dayInitialize()"></select>
                                 <select name="birth_day" id="day" style="padding:7px;"></select>
                             </td>
                         </tr>
