@@ -157,14 +157,14 @@ function validateID() {
 
 function validatePassword() {
     var password = document.getElementById("uPass");
-    var passwordPattern = /^(?=.*[A-Z])(?=.*[^A-Za-z0-9\s]).{8,}$/;
+    var passwordPattern = /^[A-Za-z0-9]{6,}$/;
 
     if (!password || password.value.trim().length === 0) {
         return requiredFieldOK("uPass", "Password");
     }
 
     if (!passwordPattern.test(password.value)) {
-        document.getElementById("pass_error").innerHTML = "Password must be at least 8 characters long, contain one uppercase letter, and contain one special character.";
+        document.getElementById("pass_error").innerHTML = "Password must be at least 6 characters long and contain only English letters and numbers.";
         password.style.borderColor = "red";
         return false;
     }
